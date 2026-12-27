@@ -1,0 +1,75 @@
+{
+  "name": "Hypothesis Graph Runtime",
+  "description": "Deterministic shared memory and coordination engine for multi-agent exploration. Agents submit hypotheses, assumptions, and provenance-bearing evidence; the runtime returns updated confidence scores and statuses, recorded contradictions, a ranked anti-thrash exploration queue, and a frontier summary. It rejects cycles and stale ETags and supports branch, merge, discard, and diff. It is not a language model and not a hosted persistent graph database. Each hosted call is stateless: send the returned state back to continue a graph. A free local stdio MCP server is included in the GitHub repository. This card is a discovery document. The hosted service is reached through the Apify MCP server or the Apify REST API listed in supportedInterfaces, using the Actor balmy_carving/html-email-visual-layout-qa-verifier with mode \"hypothesis-graph-step\"; it does not expose a native A2A protocol endpoint.",
+  "supportedInterfaces": [
+    {
+      "url": "https://mcp.apify.com?tools=balmy_carving/html-email-visual-layout-qa-verifier",
+      "protocolBinding": "MCP-STREAMABLE-HTTP",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.apify.com/v2/actors/balmy_carving~html-email-visual-layout-qa-verifier/run-sync-get-dataset-items",
+      "protocolBinding": "APIFY-REST",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "balmy_carving",
+    "url": "https://apify.com/balmy_carving"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://github.com/jmeitz-claw/hypothesis-graph-runtime-mcp",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "securitySchemes": {
+    "apifyBearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "description": "Apify API token. MCP clients can use Apify OAuth sign-in instead."
+      }
+    }
+  },
+  "securityRequirements": [
+    {
+      "schemes": {
+        "apifyBearer": {
+          "list": []
+        }
+      }
+    }
+  ],
+  "defaultInputModes": [
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "step-hypothesis-graph",
+      "name": "Step a hypothesis graph",
+      "description": "Applies a batch of hypothesis graph operations to an optional snapshot and returns the canonical state, deltas, contradictions, and optional queue and frontier. Price: $0.10 per successful call (hypothesis-graph-step) plus the Actor start event.",
+      "tags": [
+        "hypothesis",
+        "multi-agent",
+        "memory",
+        "confidence",
+        "contradiction",
+        "exploration",
+        "coordination"
+      ],
+      "examples": [
+        "{\"mode\": \"hypothesis-graph-step\", \"operations\": [{\"op\": \"propose_hypothesis\", \"id\": \"h_hybrid\", \"statement\": \"Hybrid retrieval improves rare query recall\", \"region\": \"retrieval\"}], \"returnFrontier\": true}"
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    }
+  ]
+}
