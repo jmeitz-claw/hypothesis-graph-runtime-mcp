@@ -1,0 +1,28 @@
+# Hypothesis Graph Runtime
+
+Deterministic shared memory and coordination engine for multi-agent exploration. Agents submit hypotheses, assumptions, and provenance-bearing evidence. The runtime returns updated confidence scores and statuses, contradictions, a ranked anti-thrash exploration queue, and a frontier summary. It is not a language model and not a hosted persistent graph database.
+
+## Ways to run it
+
+- Free local stdio MCP server: `node hgr_mcp_stdio.cjs` (Node.js 24+, no runtime dependencies). The graph is kept in process memory; save the `state` snapshot returned by `step_hypothesis_graph` to continue a graph after a restart.
+- Free local batch CLI: `node hypothesis_graph_cli.cjs quick-hypothesis-graph-demo-input.json`.
+- Hosted pay-per-call: `hypothesis-graph-step` mode of https://apify.com/balmy_carving/html-email-visual-layout-qa-verifier, $0.10 per successful call plus the Actor start event.
+
+## How to call the hosted endpoint
+
+- MCP (Streamable HTTP): https://mcp.apify.com?tools=balmy_carving/html-email-visual-layout-qa-verifier
+- MCP tool name: balmy_carving--html-email-visual-layout-qa-verifier
+- MCP auth: Apify OAuth, or header "Authorization: Bearer <Apify API token>".
+- REST: POST https://api.apify.com/v2/actors/balmy_carving~html-email-visual-layout-qa-verifier/run-sync-get-dataset-items with the input JSON as the body and the same Authorization header.
+
+## Input
+
+- mode: "hypothesis-graph-step"
+- state: optional snapshot from a previous call
+- operations: propose_hypothesis, attach_evidence, flag_contradiction, add_parents, get_exploration_queue, branch_or_merge, synthesize_frontier
+- returnQueue: optional { topK, markSelected }
+- returnFrontier: optional boolean
+
+## Local MCP tools
+
+propose_hypothesis, attach_evidence, flag_contradiction, get_exploration_queue, branch_or_merge, synthesize_frontier, step_hypothesis_graph.

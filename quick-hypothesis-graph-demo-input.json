@@ -1,0 +1,66 @@
+{
+  "mode": "hypothesis-graph-step",
+  "operations": [
+    {
+      "op": "propose_hypothesis",
+      "id": "a_index_fresh",
+      "kind": "assumption",
+      "statement": "The search index is refreshed hourly",
+      "region": "retrieval",
+      "prior": 0.6
+    },
+    {
+      "op": "propose_hypothesis",
+      "id": "h_hybrid",
+      "kind": "hypothesis",
+      "statement": "Hybrid lexical dense retrieval improves rare query recall",
+      "region": "retrieval",
+      "assumptions": [
+        "a_index_fresh"
+      ],
+      "predictions": [
+        {
+          "key": "rare_recall",
+          "expectedValue": "up"
+        }
+      ],
+      "feasibility": 0.8,
+      "relevance": 1
+    },
+    {
+      "op": "propose_hypothesis",
+      "id": "h_rerank",
+      "kind": "hypothesis",
+      "statement": "Cross encoder reranking improves answer faithfulness",
+      "region": "generation",
+      "parents": [
+        "h_hybrid"
+      ],
+      "feasibility": 0.7,
+      "relevance": 0.9
+    },
+    {
+      "op": "attach_evidence",
+      "target": "h_hybrid",
+      "polarity": "support",
+      "weight": 1.2,
+      "reliability": 0.9,
+      "source_id": "scout-eval",
+      "content_hash": "eval-rare-recall-batch-1",
+      "provenance": "offline-eval/rare-recall"
+    },
+    {
+      "op": "get_exploration_queue",
+      "topK": 3,
+      "markSelected": true
+    },
+    {
+      "op": "synthesize_frontier"
+    }
+  ],
+  "returnQueue": {
+    "topK": 3,
+    "markSelected": false
+  },
+  "returnFrontier": true
+}
